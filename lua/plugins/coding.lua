@@ -256,19 +256,19 @@ end, { desc = "Inner block" })
 -- move (навигация)
 local ts_move = require("nvim-treesitter-textobjects.move")
 
-map({ "n", "x", "o" }, "]m", function()
+map({ "n", "x", "o" }, "]f", function()
   ts_move.goto_next_start("@function.outer", "textobjects")
 end, { desc = "Next function start" })
 
-map({ "n", "x", "o" }, "[m", function()
+map({ "n", "x", "o" }, "[f", function()
   ts_move.goto_previous_start("@function.outer", "textobjects")
 end, { desc = "Prev function start" })
 
-map({ "n", "x", "o" }, "]]", function()
+map({ "n", "x", "o" }, "]k", function()
   ts_move.goto_next_start("@class.outer", "textobjects")
 end, { desc = "Next class start" })
 
-map({ "n", "x", "o" }, "[[", function()
+map({ "n", "x", "o" }, "[k", function()
   ts_move.goto_previous_start("@class.outer", "textobjects")
 end, { desc = "Prev class start" })
 
@@ -280,19 +280,19 @@ map({ "n", "x", "o" }, "[o", function()
   ts_move.goto_previous_start({ "@loop.outer", "@conditional.outer" }, "textobjects")
 end, { desc = "Prev loop/conditional" })
 
-map({ "n", "x", "o" }, "]M", function()
+map({ "n", "x", "o" }, "]F", function()
   ts_move.goto_next_end("@function.outer", "textobjects")
 end, { desc = "Next function end" })
 
-map({ "n", "x", "o" }, "[M", function()
+map({ "n", "x", "o" }, "[F", function()
   ts_move.goto_previous_end("@function.outer", "textobjects")
 end, { desc = "Prev function end" })
 
-map({ "n", "x", "o" }, "][", function()
+map({ "n", "x", "o" }, "]K", function()
   ts_move.goto_next_end("@class.outer", "textobjects")
 end, { desc = "Next class end" })
 
-map({ "n", "x", "o" }, "[]", function()
+map({ "n", "x", "o" }, "[K", function()
   ts_move.goto_previous_end("@class.outer", "textobjects")
 end, { desc = "Prev class end" })
 
@@ -386,7 +386,7 @@ require("treesj").setup({
 local map = vim.keymap.set
 
 -- Toggle: если блок однострочный — развернуть, если многострочный — свернуть
-map("n", "gs", function()
+map("n", "<leader>cj", function()
   require("treesj").toggle()
 end, { desc = "Toggle split/join" })
 

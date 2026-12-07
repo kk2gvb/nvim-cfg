@@ -69,7 +69,7 @@ map("n", "<Leader>gs", gitsigns.stage_hunk, { desc = "Stage/Unstage Git hunk" })
 map("v", "<Leader>gs", function()
 	gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
 end, { desc = "Stage Git hunk" })
-map("n", "<Leader>gS", gitsigns.stage_buffer, { desc = "Stage Git buffer" })
+map("n", "<Leader>gB", gitsigns.stage_buffer, { desc = "Stage Git buffer" })
 
 -- diff
 map("n", "<Leader>gd", gitsigns.diffthis, { desc = "View Git diff" })
@@ -106,7 +106,7 @@ end, { desc = "Previous Git hunk" })
 -- 	{ src = gh("sindrets/diffview.nvim") },
 -- })
 --
--- map('n', '<leader>gd', function()
+-- map('n', '<leader>gD', function()
 --   local file = vim.api.nvim_buf_get_name(0)
 --   if file == '' then return vim.notify('Сначала сохраните файл', vim.log.levels.WARN) end
 --
@@ -159,7 +159,7 @@ require("codediff").setup({
 
 -- === Основные команды ===
 
-map('n', '<leader>gd', function()
+map('n', '<leader>gD', function()
   local file = vim.api.nvim_buf_get_name(0)
   if file == '' then return vim.notify('Сначала сохраните файл', vim.log.levels.WARN) end
 
@@ -191,7 +191,7 @@ map('n', '<leader>gd', function()
 end, { desc = 'Line commit blame (CodeDiff)' })
 
 -- Открыть Git статус (эксплорер)
-map("n", "<Leader>gs", "<Cmd>CodeDiff<CR>", { desc = "Codediff: Git status" })
+map("n", "<Leader>gS", "<Cmd>CodeDiff<CR>", { desc = "Codediff: Git status" })
 
 -- === История файла ===
 

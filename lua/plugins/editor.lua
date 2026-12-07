@@ -609,14 +609,14 @@ map("n", "<Leader>ut", "<Cmd>IlluminateToggle<CR>", { desc = "Toggle illuminatio
 vim.cmd("packadd nvim.undotree")
 
 -- Команда уже есть, просто бинд для быстрого вызова
-vim.keymap.set("n", "<Leader>ut", "<Cmd>Undotree<CR>", { desc = "Open undotree" })
+vim.keymap.set("n", "<Leader>uu", "<Cmd>Undotree<CR>", { desc = "Open undotree" })
 
 ---------------------------------core------------------------------------
 -------------------------- multicursor.nvim --------------------------
 ---------------------------------------------------------------------
 
 vim.pack.add({
-  { src = "https://github.com/jake-stewart/multicursor.nvim", branch = "1.0" },
+  { src = "https://github.com/jake-stewart/multicursor.nvim", version = "1.0" },
 })
 
 local mc = require("multicursor-nvim")
@@ -627,17 +627,17 @@ local map = vim.keymap.set
 -- === Добавление курсоров ===
 
 -- Добавить курсор выше/ниже
-map({"n", "x"}, "<C-Up>", function() mc.lineAddCursor(-1) end, { desc = "Add cursor above" })
-map({"n", "x"}, "<C-Down>", function() mc.lineAddCursor(1) end, { desc = "Add cursor below" })
+map({"n", "x"}, "<leader>mk", function() mc.lineAddCursor(-1) end, { desc = "Add cursor above" })
+map({"n", "x"}, "<leader>mj", function() mc.lineAddCursor(1) end, { desc = "Add cursor below" })
 
 -- Добавить курсор на следующее/предыдущее совпадение слова/выделения
-map({"n", "x"}, "<C-n>", function() mc.matchAddCursor(1) end, { desc = "Add cursor next match" })
-map({"n", "x"}, "<C-p>", function() mc.matchAddCursor(-1) end, { desc = "Add cursor prev match" })
+map({"n", "x"}, "<leader>mn", function() mc.matchAddCursor(1) end, { desc = "Add cursor next match" })
+map({"n", "x"}, "<leader>mp", function() mc.matchAddCursor(-1) end, { desc = "Add cursor prev match" })
 
 -- === Управление курсорами ===
 
 -- Включить/выключить мультикурсоры
-map({"n", "x"}, "<C-q>", mc.toggleCursor, { desc = "Toggle multi-cursor" })
+map({"n", "x"}, "<leader>mt", mc.toggleCursor, { desc = "Toggle multi-cursor" })
 
 -- Удалить текущий курсор (когда их несколько)
 mc.addKeymapLayer(function(layerSet)
