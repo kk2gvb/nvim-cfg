@@ -139,20 +139,14 @@ vim.keymap.set("n", "<Leader>u?", plugins_cheatsheet, { desc = "Плагины Z
 ----------------------------------------------------------------------------------------
 
 -- NOTE: This requires Neovim version 0.12 and greater!
-vim.pack.add({ {
-    src = "https://github.com/kylechui/nvim-surround",
-    version = vim.version.range("4.x"), -- Use for stability; omit to use `main` branch for the latest features
-} })
 
 ----------------------------------------------------------------------------------------
 
-vim.pack.add({ 'https://github.com/gbprod/yanky.nvim' })
 
 require("yanky").setup({})
 
 ----------------------------------------------------------------------------------------
 
-vim.pack.add({ 'https://github.com/meanderingprogrammer/render-markdown.nvim' })
 
 require("render-markdown").setup({})
 
@@ -173,9 +167,6 @@ require("render-markdown").setup({})
 ---------------- nvim-treesitter-textobjects ------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
-})
 
 -- Настройка плагина
 require("nvim-treesitter-textobjects").setup({
@@ -309,7 +300,6 @@ end, { desc = "Swap prev parameter" })
 
 ----------------------------------------------------------------------------------------
 
-vim.pack.add({ 'https://github.com/chrisgrieser/nvim-various-textobjs' })
 
 require("various-textobjs").setup({
   keymaps = {
@@ -327,9 +317,6 @@ require("various-textobjs").setup({
 --------------------------- nvim-gomove -----------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/booperlv/nvim-gomove" },
-})
 
 require("gomove").setup({
   -- Включаем стандартные бинды (Alt+hjkl для перемещения, Alt+Shift+hjkl для дублирования)
@@ -355,9 +342,6 @@ require("gomove").setup({
 --------------------------- treesj ----------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/Wansmer/treesj" },
-})
 
 require("treesj").setup({
   -- Использовать стандартные бинды (отключаем, чтобы настроить свои)
@@ -392,7 +376,6 @@ end, { desc = "Toggle split/join" })
 
 ----------------------------------------------------------------------------------------
 
-vim.pack.add({ 'https://github.com/mizlan/iswap.nvim' })
 
 require("iswap").setup({})
 
@@ -410,9 +393,6 @@ require("iswap").setup({})
 --------------------------- Minuet AI --------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/milanglacier/minuet-ai.nvim" },
-})
 
 require("minuet").setup({
   -- Используем локальную модель через Ollama

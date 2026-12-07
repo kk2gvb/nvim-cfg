@@ -12,9 +12,6 @@ local map = vim.keymap.set
 ----------------------------- Snacks --------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = gh("folke/snacks.nvim") },
-})
 
 -- Включаем snacks только для lazygit
 require("snacks").setup({
@@ -184,10 +181,6 @@ end, { desc = "Toggle Zoom" })
 --------------------------- LuaSnip ---------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/L3MON4D3/LuaSnip" },
-  { src = "https://github.com/rafamadriz/friendly-snippets" },
-})
 
 -- Загружаем VS Code-сниппеты из friendly-snippets
 require("luasnip.loaders.from_vscode").load()
@@ -216,11 +209,6 @@ require("luasnip.loaders.from_vscode").load()
 --------------------------- blink.cmp -------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = gh("saghen/blink.cmp"), version = 'v1.10.2' },
-  { src = gh("saghen/blink.lib") },
-  { src = gh("L3MON4D3/LuaSnip") }, -- для сниппетов
-})
 
 -- Функция для проверки, есть ли слова перед курсором
 local function has_words_before()
@@ -363,9 +351,6 @@ require("blink.cmp").setup({
   },
 })
 
-vim.pack.add({
-  { src = "https://github.com/folke/trouble.nvim" },
-})
 
 require("trouble").setup({})
 
@@ -406,9 +391,6 @@ map("n", "<Leader>xd", "<Cmd>Trouble close<CR>",
 ---------------------------------------------------------------------
 
 -- 1. Добавляем плагин
-vim.pack.add({
-  { src = "https://github.com/windwp/nvim-autopairs" },
-})
 
 -- 2. Базовая настройка
 require("nvim-autopairs").setup({
@@ -459,9 +441,6 @@ end)
 ---------------------------------------------------------------------
 
 -- 1. Добавляем плагин
-vim.pack.add({
-  { src = "https://github.com/RRethy/vim-illuminate" },
-})
 
 -- 2. Настройка
 require("illuminate").configure({
@@ -606,18 +585,18 @@ map("n", "<Leader>ut", "<Cmd>IlluminateToggle<CR>", { desc = "Toggle illuminatio
 --   },
 -- })
 
-vim.cmd("packadd nvim.undotree")
 
 -- Команда уже есть, просто бинд для быстрого вызова
-vim.keymap.set("n", "<Leader>uu", "<Cmd>Undotree<CR>", { desc = "Open undotree" })
-
+vim.keymap.set(
+  "n",
+  "<Leader>uu",
+  "<Cmd>UndotreeToggle<CR>",
+  { desc = "Toggle undotree" }
+)
 ---------------------------------core------------------------------------
 -------------------------- multicursor.nvim --------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/jake-stewart/multicursor.nvim", version = "1.0" },
-})
 
 local mc = require("multicursor-nvim")
 mc.setup()
@@ -813,17 +792,11 @@ map("n", "<leader>gv", mc.restoreCursors, { desc = "Restore cursors" })
 --------------------------- satellite.nvim --------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/lewis6991/satellite.nvim" },
-})
 
 ---------------------------------------------------------------------
 ---------------------------- nvim-navic -----------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/SmiteshP/nvim-navic" },
-})
 
 local navic = require("nvim-navic")
 

@@ -6,12 +6,6 @@ local function gh(repo)
 	return "https://github.com/" .. repo
 end
 
-vim.pack.add({
-	gh("nvim-tree/nvim-web-devicons"),
-	gh("nvim-lualine/lualine.nvim"),
-	gh("nvim-treesitter/nvim-treesitter"),
-  -- gh("goolord/alpha-nvim"),
-})
 
 -- local startify = require("alpha.themes.startify")
 -- startify.file_icons.provider = "devicons"
@@ -20,7 +14,6 @@ vim.pack.add({
 -- )
 
 vim.o.cmdheight =0
-vim.pack.add({ "https://github.com/rachartier/tiny-cmdline.nvim" })
 require("tiny-cmdline").setup()
 
 ---------------------------------------------------------------------
@@ -59,9 +52,6 @@ local function lsp_status()
   end
 end
 
-vim.pack.add({
-  { src = gh("nvim-lualine/lualine.nvim")},
-})
 
 local function lsp_progress()
   local progress = vim.ui.progress_status()
@@ -324,9 +314,6 @@ require("lualine").setup({
 --------------------------- Which-Key --------------------------------
 ----------------------------------------------------------------------
 
-vim.pack.add({
-	{ src = gh("folke/which-key.nvim") },
-})
 
 require("which-key").setup({
 	delay = 0,
@@ -499,9 +486,6 @@ wk.add({
 -- })
 
 -- Добавляем плагин
-vim.pack.add({
-  { src = "https://github.com/rachartier/tiny-glimmer.nvim" },
-})
 
 -- Базовая настройка (без лишнего шума)
 require("tiny-glimmer").setup({

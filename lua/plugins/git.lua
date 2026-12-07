@@ -12,9 +12,6 @@ local map = vim.keymap.set
 ---------------------------- GitSigns -------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-	{ src = gh("lewis6991/gitsigns.nvim") },
-})
 
 require("gitsigns").setup({
     signs = {
@@ -145,9 +142,6 @@ end, { desc = "Previous Git hunk" })
 ---------------------------- CodeDiff -------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-	{ src = gh("esmuellert/codediff.nvim") },
-})
 
 -- Базовая настройка (можно будет позже расширить)
 require("codediff").setup({
@@ -221,10 +215,6 @@ end, { desc = "Codediff: diff with commit" })
 --------------------------- GitLineage ------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  gh("lionyxml/gitlineage.nvim"),
-  gh("sindrets/diffview.nvim"),
-})
 
 -- Настройка
 require("gitlineage").setup({
@@ -244,8 +234,5 @@ require("gitlineage").setup({
 ------------------------------ TIG ----------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-	{ src = "https://github.com/iberianpig/tig-explorer.vim" },
-})
 
 vim.keymap.set('n', '<leader>gG', '<cmd>Tig<CR>', { desc = 'Open Tig' })

@@ -8,9 +8,6 @@ end
 
 local map = vim.keymap.set
 
-vim.pack.add({
-	{ src = gh("ibhagwan/fzf-lua") },
-})
 
 require("fzf-lua").setup({
   winopts = {
@@ -154,9 +151,6 @@ map("n", "<Leader>fa",
 ------------------------------ Oil ----------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/stevearc/oil.nvim" },
-})
 
 require("oil").setup({
   -- Открывать oil в плавающем окне вместо сплита
@@ -208,9 +202,6 @@ end, { desc = "Oil: open file dir" })
 ----------------------------- Grug FAR ------------------------------
 ---------------------------------------------------------------------
 
-vim.pack.add({
-  { src = "https://github.com/MagicDuck/grug-far.nvim" },
-})
 
 -- Функция для открытия Grug FAR (адаптирована из AstroNvim)
 local default_opts = { instanceName = "main" }
