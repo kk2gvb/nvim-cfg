@@ -235,4 +235,3 @@ require("gitlineage").setup({
 ---------------------------------------------------------------------
 
 
-vim.keymap.set('n', '<leader>gG', '<cmd>Tig<CR>', { desc = 'Open Tig' })
